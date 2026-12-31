@@ -1,0 +1,6 @@
+{
+  "name": "Android Autonomous AI Agent",
+  "description": "Voice-controlled autonomous Android AI agent with Gemini multimodal reasoning, real AccessibilityService UI automation, task planning, and local memory.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

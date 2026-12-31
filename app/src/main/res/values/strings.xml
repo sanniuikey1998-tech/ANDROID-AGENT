@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Android Autonomous AI Agent</string>
+    <string name="accessibility_service_description">Enables the Autonomous AI Agent to observe screen elements, perform safe UI actions (tap, type, scroll, navigate), and assist you with hands-free device automation.</string>
+</resources>
