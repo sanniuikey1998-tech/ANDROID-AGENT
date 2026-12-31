@@ -112,9 +112,9 @@ class AgentBrain(
                         goal = current.goal,
                         status = "CANCELLED",
                         stepsJson = "[]",
-                        createdAt = current.startTime,
-                        completedAt = System.currentTimeMillis(),
-                        resultMessage = "Stopped by $source"
+                        startTime = current.startTime,
+                        endTime = System.currentTimeMillis(),
+                        completionSummary = "Stopped by $source"
                     )
                 )
             }
@@ -372,9 +372,9 @@ class AgentBrain(
                     goal = goal,
                     status = "COMPLETED",
                     stepsJson = "[]",
-                    createdAt = task.startTime,
-                    completedAt = System.currentTimeMillis(),
-                    resultMessage = "Completed ${domainActions.size} steps"
+                    startTime = task.startTime,
+                    endTime = System.currentTimeMillis(),
+                    completionSummary = "Completed ${domainActions.size} steps"
                 )
             )
 

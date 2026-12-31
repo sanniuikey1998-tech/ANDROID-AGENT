@@ -156,7 +156,7 @@ class GeminiClient {
         )
 
         try {
-            val response = apiService.generateContent(apiKey, request)
+            val response = apiService.generateContent(resolveApiModel(activeModel), apiKey, request)
             val text = response.candidates?.firstOrNull()?.content?.parts?.firstOrNull()?.text
             if (!text.isNullOrBlank()) {
                 Result.success(text.trim())

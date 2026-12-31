@@ -212,26 +212,49 @@ class TaskPlanner {
     private fun extractSearchQuery(text: String): String {
         val lower = text.lowercase(Locale.ROOT)
         return when {
-            lower.contains("search ") -> text.substringAfter("search ", ignoreCase = true)
-                .substringBefore(" aur", ignoreCase = true)
-                .substringBefore(" and", ignoreCase = true).trim()
-            lower.contains("ka price") -> text.substringBefore("ka price", ignoreCase = true)
-                .substringAfter("kholo,", ignoreCase = true)
-                .substringAfter(",", ignoreCase = true).trim() + " price"
-            lower.contains("dhoondo") -> text.substringBefore("dhoondo", ignoreCase = true)
-                .substringAfter("chrome", ignoreCase = true)
-                .substringAfter(",", ignoreCase = true).trim()
-            else -> text.replace("Chrome kholo", "", ignoreCase = true).trim()
+            lower.contains("search ") -> {
+                val idx = lower.indexOf("search ")
+                val sub = text.substring(idx + 7)
+                sub.substringBefore(" aur").substringBefore(" and").trim()
+            }
+            lower.contains("ka price") -> {
+                val pIdx = lower.indexOf("ka price")
+                val sub = text.substring(0, pIdx)
+                val kholoIdx = sub.indexOf("kholo,")
+                val cleaned = if (kholoIdx != -1) sub.substring(kholoIdx + 6) else sub
+                val commaIdx = cleaned.indexOf(",")
+                val finalSub = if (commaIdx != -1) cleaned.substring(commaIdx + 1) else cleaned
+                finalSub.trim() + " price"
+            }
+            lower.contains("dhoondo") -> {
+                val dIdx = lower.indexOf("dhoondo")
+                val sub = text.substring(0, dIdx)
+                val chromeIdx = sub.indexOf("chrome")
+                val cleaned = if (chromeIdx != -1) sub.substring(chromeIdx + 6) else sub
+                val commaIdx = cleaned.indexOf(",")
+                val finalSub = if (commaIdx != -1) cleaned.substring(commaIdx + 1) else cleaned
+                finalSub.trim()
+            }
+            else -> text.replace(Regex("Chrome kholo", RegexOption.IGNORE_CASE), "").trim()
         }
     }
 
     private fun extractMediaSearchQuery(text: String): String {
         val lower = text.lowercase(Locale.ROOT)
         return when {
-            lower.contains("play ") -> text.substringAfter("play ", ignoreCase = true).trim()
-            lower.contains("search ") -> text.substringAfter("search ", ignoreCase = true).trim()
-            lower.contains("chalao") -> text.substringBefore("chalao", ignoreCase = true)
-                .replace("YouTube", "", ignoreCase = true).trim()
+            lower.contains("play ") -> {
+                val idx = lower.indexOf("play ")
+                text.substring(idx + 5).trim()
+            }
+            lower.contains("search ") -> {
+                val idx = lower.indexOf("search ")
+                text.substring(idx + 7).trim()
+            }
+            lower.contains("chalao") -> {
+                val idx = lower.indexOf("chalao")
+                val sub = text.substring(0, idx)
+                sub.replace(Regex("YouTube", RegexOption.IGNORE_CASE), "").trim()
+            }
             else -> ""
         }
     }
@@ -239,9 +262,18 @@ class TaskPlanner {
     private fun extractAppName(text: String): String {
         val lower = text.lowercase(Locale.ROOT)
         return when {
-            lower.contains("open ") -> text.substringAfter("open ", ignoreCase = true).substringBefore(" ").trim()
-            lower.contains("kholo") -> text.substringBefore("kholo", ignoreCase = true).trim().split(" ").lastOrNull() ?: text
-            lower.contains("launch ") -> text.substringAfter("launch ", ignoreCase = true).substringBefore(" ").trim()
+            lower.contains("open ") -> {
+                val idx = lower.indexOf("open ")
+                text.substring(idx + 5).substringBefore(" ").trim()
+            }
+            lower.contains("kholo") -> {
+                val idx = lower.indexOf("kholo")
+                text.substring(0, idx).trim().split(" ").lastOrNull() ?: text
+            }
+            lower.contains("launch ") -> {
+                val idx = lower.indexOf("launch ")
+                text.substring(idx + 7).substringBefore(" ").trim()
+            }
             else -> text
         }
     }
